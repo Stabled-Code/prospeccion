@@ -1,0 +1,15 @@
+{
+  "nombre": "COMPLETAR (nombre y apellido)",
+  "rol": "COMPLETAR (ej. Business Development Representative)",
+  "usuario": "COMPLETAR (cuenta SMTP)",
+  "empresa": "Stabled",
+  "web_empresa": "stabled.co",
+  "host": "COMPLETAR (ej. smtp.gmail.com)",
+  "puerto": 587,
+  "imap_host": "COMPLETAR (ej. imap.gmail.com)",
+  "imap_puerto": 993,
+  "limite_diario": 20,
+  "segundos_entre_envios": 45,
+  "dias_hasta_email2": 3,
+  "dias_hasta_email3": 5
+}

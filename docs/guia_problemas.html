@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Prospección Stabled · Solución de problemas</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Inter, "Helvetica Neue", Arial, sans-serif; color: #222; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1 { font-size: 24pt; margin: 0 0 4pt; color: #111; }
+  h2 { font-size: 14.5pt; color: #1f3bd6; margin: 22pt 0 6pt; padding-bottom: 3pt; border-bottom: 1.5pt solid #e3e4e8; }
+  h3 { font-size: 11.5pt; margin: 14pt 0 4pt; color: #111; }
+  p { margin: 4pt 0 6pt; }
+  ul, ol { margin: 4pt 0 8pt; padding-left: 18pt; }
+  li { margin: 2pt 0; }
+  code, .cmd { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9.2pt; background: #f1f2f4; padding: 1pt 4pt; border-radius: 3pt; }
+  .prompt { display: block; font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9.5pt; background: #f6f6f7; border-left: 3pt solid #1f3bd6; padding: 5pt 8pt; margin: 4pt 0; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9.6pt; }
+  th, td { text-align: left; vertical-align: top; padding: 5pt 7pt; border-bottom: 0.8pt solid #e3e4e8; }
+  th { background: #f1f2f4; font-weight: 600; }
+  .portada { padding: 30pt 0 10pt; border-bottom: 2pt solid #1f3bd6; margin-bottom: 14pt; }
+  .sub { color: #555; font-size: 12pt; }
+  .meta { color: #777; font-size: 9pt; margin-top: 8pt; }
+  .caja { background: #f6f6f7; border-radius: 5pt; padding: 8pt 11pt; margin: 8pt 0; }
+  .aviso { background: #fff6e8; border-left: 3pt solid #e8a33d; border-radius: 3pt; padding: 7pt 10pt; margin: 8pt 0; }
+  .ok { background: #eef7ef; border-left: 3pt solid #3a9d4a; border-radius: 3pt; padding: 7pt 10pt; margin: 8pt 0; }
+  .paso { display: flex; gap: 9pt; margin: 9pt 0; break-inside: avoid; }
+  .num { flex: 0 0 20pt; height: 20pt; border-radius: 50%; background: #1f3bd6; color: #fff; font-weight: 700; text-align: center; line-height: 20pt; font-size: 10pt; }
+  .paso div:last-child { flex: 1; }
+  .salto { break-before: page; }
+  tr, .caja, .aviso, .ok, .prompt { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  @page apaisada { size: A4 landscape; margin: 12mm; }
+  .anexo { page: apaisada; break-before: page; }
+  .anexo img { width: 100%; border: 0.8pt solid #e3e4e8; border-radius: 4pt; }
+  img.diagrama { width: 100%; border: 0.8pt solid #e3e4e8; border-radius: 4pt; margin: 6pt 0; }
+  .dos { display: flex; gap: 12pt; }
+  .dos > div { flex: 1; }
+  .chico { font-size: 9pt; color: #555; }
+</style>
+</head>
+<body>
+
+<div class="portada">
+  <h1>Prospección Stabled</h1>
+  <div class="sub">Guía de solución de problemas en Windows</div>
+  <div class="meta">Para BDRs y administrador · Versión 1.1 · 26 de octubre de 2026</div>
+</div>
+
+<p>Probá las soluciones en el orden en que aparecen: van de la más rápida a la más completa. Todos los comandos se pegan en
+<b>PowerShell</b> (buscalo en el menú Inicio). Si Ctrl+V no pega, usá <b>clic derecho</b>.</p>
+
+<h2>1. Actualizar la herramienta sin reinstalar</h2>
+<p>Es lo primero que conviene hacer cuando el administrador avisa que hay una versión nueva o ante cualquier problema raro.</p>
+<div class="paso"><div class="num">1</div><div>Descomprimí el zip nuevo que te pasó el administrador (clic derecho → Extraer todo).</div></div>
+<div class="paso"><div class="num">2</div><div>Cerrá Claude y Excel. Doble clic en <code>prospeccion\instalador\Actualizar.bat</code>.</div></div>
+<div class="paso"><div class="num">3</div><div>Hace solo los dos primeros pasos del instalador: <b>revisa los programas</b> (instala Python 3.12 si falta) y <b>copia las herramientas nuevas</b>. Después limpia la caché del servidor de LinkedIn y verifica tus credenciales. No pregunta nada.</div></div>
+<div class="ok"><b>No se pierde nada:</b> tus leads, tu historial, tu configuración y tus claves quedan como estaban.</div>
+<p class="chico">Si en la verificación alguna credencial dice <b>ERROR</b>, corré <code>Instalar.bat</code> (no Actualizar) y reemplazá esa clave.</p>
+
+<h2>2. LinkedIn no conecta</h2>
+<p>Síntomas: Claude dice que el servidor de LinkedIn no está conectado, <i>"Connection closed"</i>, o en <span class="cmd">/mcp</span> aparece linkedin con error.</p>
+
+<h3>Paso A · Reconectar</h3>
+<p>Dentro de Claude: <span class="cmd">/mcp</span> → elegí <b>linkedin</b> → <b>Reconnect</b>. Si falla, sacale una captura a esa pantalla.</p>
+
+<h3>Paso B · Actualizar</h3>
+<p>Corré <code>Actualizar.bat</code> (sección 1). Resuelve el caso más común en Windows: la herramienta usaba una versión de Python demasiado nueva.</p>
+
+<h3>Paso C · Revisar la sesión de LinkedIn</h3>
+<span class="prompt">uvx --python 3.12 mcp-server-linkedin@latest --status</span>
+<p>Si no dice <b>"Session is valid"</b>, iniciá sesión de nuevo (se abre el navegador; completá código o captcha si lo pide):</p>
+<span class="prompt">uvx --python 3.12 mcp-server-linkedin@latest --login</span>
+
+<h3>Paso D · Darle más tiempo de arranque</h3>
+<p>La primera vez el servidor tarda en prepararse y Claude puede cortar antes. Abrí la herramienta así:</p>
+<span class="prompt">$env:MCP_TIMEOUT=120000; powershell -NoExit -ExecutionPolicy Bypass -File $env:USERPROFILE\prospeccion\iniciar.ps1</span>
+
+<h3>Paso E · Ver el error del servidor</h3>
+<span class="prompt">uvx --python 3.12 mcp-server-linkedin@latest</span>
+<p>Si arranca bien, la ventana queda esperando sin mostrar nada (cortalo con Ctrl+C). Si aparece un error, buscalo acá:</p>
+<table>
+  <tr><th style="width:42%">El error dice…</th><th>Qué hacer</th></tr>
+  <tr><td><i>"Microsoft Visual C++ 14.0 or greater is required"</i> o <i>"Failed to build pyyaml"</i></td><td>Está usando un Python muy nuevo. Corré <code>Actualizar.bat</code>, o a mano: <code>uv python install 3.12</code> y <code>[Environment]::SetEnvironmentVariable("UV_PYTHON","3.12","User")</code>. Cerrá todas las ventanas y probá de nuevo.</td></tr>
+  <tr><td>Sesión vencida, <i>"not logged in"</i> o <i>"login required"</i></td><td>Paso C (<code>--login</code>).</td></tr>
+  <tr><td>No encuentra el navegador / Chrome</td><td>Instalá Google Chrome y repetí el paso C.</td></tr>
+  <tr><td>Captcha o verificación de seguridad de LinkedIn</td><td>Iniciá sesión con <code>--login</code> y resolvelo en el navegador. Si LinkedIn bloqueó por muchas consultas, esperá unas horas.</td></tr>
+  <tr><td>Cualquier otro</td><td>Captura completa de la ventana al administrador.</td></tr>
+</table>
+
+<h3>Paso F · Empezar de cero con LinkedIn</h3>
+<p>Borra la caché y la sesión guardada, y vuelve a iniciar sesión:</p>
+<span class="prompt">uv cache clean mcp-server-linkedin</span>
+<span class="prompt">uvx --python 3.12 mcp-server-linkedin@latest --logout</span>
+<span class="prompt">uvx --python 3.12 mcp-server-linkedin@latest --login</span>
+<div class="aviso"><b>Mientras LinkedIn no conecta, podés trabajar igual:</b> Google Maps funciona, así que podés buscar empresas y
+teléfonos. La validación de LinkedIn se completa después.</div>
+
+<h2>3. leads.csv no muestra los cambios o la herramienta se traba al guardarlo</h2>
+<table>
+  <tr><th style="width:38%">Síntoma</th><th>Qué hacer</th></tr>
+  <tr><td>Claude dice que guardó, pero no ves las empresas nuevas</td><td>Cerrá <code>leads.csv</code> en Excel y abrilo de nuevo. Las empresas nuevas quedan <b>arriba de todo</b>, no al final.</td></tr>
+  <tr><td>Dice que el archivo está abierto en otro programa</td><td>Cerrá Excel y pedile que repita. Mientras Excel tiene el archivo abierto, Windows no deja escribirlo.</td></tr>
+  <tr><td>Se queda dando vueltas, arma scripts o reintenta escribir el archivo</td><td>Tocá <b>Esc</b>, corré <code>Actualizar.bat</code> y pedile: <i>"Revisá leads.csv con agregar_leads.py --revisar"</i>.</td></tr>
+  <tr><td>Faltan empresas o el archivo quedó vacío</td><td>Hay respaldos automáticos en <code>prospeccion\analisis\leads.respaldo-…csv</code>. Pedile: <i>"Recuperá leads.csv importando el último respaldo"</i>.</td></tr>
+</table>
+
+<h2>4. La búsqueda tarda mucho</h2>
+<ul>
+  <li>Cada corrida trae <b>como máximo 20 empresas nuevas</b>. Si querés que sea más rápida, pedí menos: <i>"Buscá 10 importadoras en Cochabamba"</i>.</li>
+  <li><b>LinkedIn es la parte lenta</b> (cada consulta abre un navegador por detrás). Para una búsqueda rápida: <i>"Buscá 10 importadoras en El Alto, sin validar en LinkedIn"</i>.</li>
+  <li>Si ves que busca muchas más empresas de las que pediste, tocá <b>Esc</b> y avisale al administrador.</li>
+</ul>
+
+<h2>5. Credenciales</h2>
+<p>Para saber si todas están bien cargadas, pedile a Claude <i>"Verificá mis credenciales"</i>, o corré:</p>
+<span class="prompt">cd $env:USERPROFILE\prospeccion; uv run --with keyring --with google-api-python-client --with google-auth-oauthlib python herramientas\verificar.py</span>
+<p>Prueba cada una contra su servicio y no muestra las claves. Si alguna dice <b>ERROR</b>, el mensaje explica qué pasa
+(por ejemplo, <i>"restricción por IP"</i> o <i>"¿es una contraseña de aplicación?"</i>). Para reemplazarla, corré <code>Instalar.bat</code> y respondé <b>s</b> en esa clave.</p>
+
+<h2>6. Otros</h2>
+<table>
+  <tr><th style="width:38%">Síntoma</th><th>Qué hacer</th></tr>
+  <tr><td>No encuentro el acceso directo "Prospección Stabled"</td><td>Buscalo con el buscador de Windows (si el escritorio está en OneDrive, está ahí) o doble clic en <code>C:\Users\&lt;vos&gt;\prospeccion\Iniciar.bat</code>.</td></tr>
+  <tr><td>Ctrl+V no pega en la ventana negra</td><td>Clic derecho dentro de la ventana. En los campos de clave no se ve nada al pegar: después apretá Enter.</td></tr>
+  <tr><td>Quiero saber qué modelo está usando</td><td>Escribí <span class="cmd">/status</span>: tiene que decir <code>deepseek/deepseek-v4.1-flash</code>.</td></tr>
+  <tr><td>"Falta autorizar Google Calendar"</td><td>Pedile a Claude que lo autorice: abre el navegador para que aceptes.</td></tr>
+</table>
+
+<h2>7. Cuándo avisar al administrador</h2>
+<p>Si después de probar estas soluciones el problema sigue, mandale:</p>
+<ul>
+  <li>Una <b>captura completa</b> de la ventana con el error.</li>
+  <li>Qué estabas pidiendo cuando pasó.</li>
+  <li>Qué pasos de esta guía ya probaste.</li>
+</ul>
+
+</body>
+</html>

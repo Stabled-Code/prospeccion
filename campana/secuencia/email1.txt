@@ -1,0 +1,14 @@
+Asunto: Paga a proveedores desde tu cuenta en bolivianos
+---
+Hola {nombre}, ¿cómo estás?
+{gancho}
+
+Soy de Stabled. Te ayudamos a pagar a tus proveedores de otros países.
+Pagas desde tu cuenta en bolivianos. Nosotros enviamos el pago por SWIFT. Y te damos el mejor precio del dólar.
+No tienes que buscar dólares.
+
+¿En {empresa} pagan a otros países? Esta semana te muestro cómo lo hace otra empresa. Son 15 minutos.
+¿Qué día te va bien?
+
+Saludos,
+{firma}

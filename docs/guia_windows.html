@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Prospección Stabled · Guía para Windows</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Inter, "Helvetica Neue", Arial, sans-serif; color: #222; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1 { font-size: 24pt; margin: 0 0 4pt; color: #111; }
+  h2 { font-size: 14.5pt; color: #1f3bd6; margin: 22pt 0 6pt; padding-bottom: 3pt; border-bottom: 1.5pt solid #e3e4e8; }
+  h3 { font-size: 11.5pt; margin: 14pt 0 4pt; color: #111; }
+  p { margin: 4pt 0 6pt; }
+  ul, ol { margin: 4pt 0 8pt; padding-left: 18pt; }
+  li { margin: 2pt 0; }
+  code, .cmd { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9.2pt; background: #f1f2f4; padding: 1pt 4pt; border-radius: 3pt; }
+  .prompt { display: block; font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9.5pt; background: #f6f6f7; border-left: 3pt solid #1f3bd6; padding: 5pt 8pt; margin: 4pt 0; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9.6pt; }
+  th, td { text-align: left; vertical-align: top; padding: 5pt 7pt; border-bottom: 0.8pt solid #e3e4e8; }
+  th { background: #f1f2f4; font-weight: 600; }
+  .portada { padding: 30pt 0 10pt; border-bottom: 2pt solid #1f3bd6; margin-bottom: 14pt; }
+  .sub { color: #555; font-size: 12pt; }
+  .meta { color: #777; font-size: 9pt; margin-top: 8pt; }
+  .caja { background: #f6f6f7; border-radius: 5pt; padding: 8pt 11pt; margin: 8pt 0; }
+  .aviso { background: #fff6e8; border-left: 3pt solid #e8a33d; border-radius: 3pt; padding: 7pt 10pt; margin: 8pt 0; }
+  .ok { background: #eef7ef; border-left: 3pt solid #3a9d4a; border-radius: 3pt; padding: 7pt 10pt; margin: 8pt 0; }
+  .paso { display: flex; gap: 9pt; margin: 9pt 0; break-inside: avoid; }
+  .num { flex: 0 0 20pt; height: 20pt; border-radius: 50%; background: #1f3bd6; color: #fff; font-weight: 700; text-align: center; line-height: 20pt; font-size: 10pt; }
+  .paso div:last-child { flex: 1; }
+  .salto { break-before: page; }
+  tr, .caja, .aviso, .ok, .prompt { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  @page apaisada { size: A4 landscape; margin: 12mm; }
+  .anexo { page: apaisada; break-before: page; }
+  .anexo img { width: 100%; border: 0.8pt solid #e3e4e8; border-radius: 4pt; }
+  img.diagrama { width: 100%; border: 0.8pt solid #e3e4e8; border-radius: 4pt; margin: 6pt 0; }
+  .dos { display: flex; gap: 12pt; }
+  .dos > div { flex: 1; }
+  .chico { font-size: 9pt; color: #555; }
+</style>
+</head>
+<body>
+
+<div class="portada">
+  <h1>Prospección Stabled</h1>
+  <div class="sub">Guía de instalación en Windows y uso de la herramienta</div>
+  <div class="meta">Para BDRs · Versión 1.3 · 26 de octubre de 2026</div>
+</div>
+
+<h2>1. Qué es la herramienta</h2>
+<p>Es un asistente que trabaja dentro de <b>Claude Code</b> en tu computadora. Le pedís cosas en lenguaje
+natural ("buscá 10 importadoras en Santa Cruz") y se encarga de:</p>
+<ul>
+  <li><b>Encontrar empresas</b> en Google Maps, por ciudad y rubro.</li>
+  <li><b>Validarlas</b> en LinkedIn y en su web, y encontrar a la persona indicada (compras, comercio exterior, gerencia).</li>
+  <li><b>Conseguir teléfonos y emails</b> publicados, y validar los emails antes de usarlos.</li>
+  <li><b>Encontrar a los decisores de una empresa puntual</b> y buscar su teléfono y su email.</li>
+  <li><b>Personalizar y enviar</b> una secuencia de 3 emails, y redactar los mensajes de LinkedIn para que vos los apruebes.</li>
+  <li><b>Agendar reuniones</b> en tu Google Calendar con link de Meet, sin salir de la herramienta.</li>
+  <li><b>Registrar todo</b> (emails, LinkedIn, llamadas, respuestas y reuniones) y mostrarte el embudo.</li>
+</ul>
+<p>Todo queda en tu computadora: tus leads, tu campaña y tu historial son tuyos.</p>
+
+<h2>2. Antes de instalar: qué necesitás</h2>
+<table>
+  <tr><th style="width:32%">Qué</th><th>Para qué</th><th style="width:30%">Quién te lo da</th></tr>
+  <tr><td>Windows 10 u 11 con internet</td><td>Correr la herramienta</td><td>—</td></tr>
+  <tr><td>Carpeta <code>prospeccion</code> (zip)</td><td>El programa</td><td>El administrador</td></tr>
+  <tr><td>API key de Google Maps</td><td>Buscar empresas y teléfonos</td><td>El administrador</td></tr>
+  <tr><td>API key de OpenRouter</td><td>El modelo de IA (DeepSeek)</td><td>El administrador</td></tr>
+  <tr><td>API key de Enrich.so</td><td>Validar emails y buscar teléfonos y emails de personas</td><td>El administrador</td></tr>
+  <tr><td>Tu cuenta de Gmail de Stabled con <b>verificación en dos pasos</b> activada</td><td>Enviar la campaña desde tu email</td><td>Vos (ver paso 5)</td></tr>
+  <tr><td>Tu cuenta de LinkedIn</td><td>Validar empresas y buscar personas</td><td>Vos</td></tr>
+  <tr><td>Tu Google Calendar de Stabled</td><td>Agendar reuniones con prospectos</td><td>Vos (ver paso 7)</td></tr>
+</table>
+<div class="aviso">Las claves se escriben ocultas: cuando las pegues no se va a ver nada en la pantalla. Es normal.
+Nunca las mandes por chat ni las guardes en un archivo.</div>
+
+<h2>3. Instalación paso a paso</h2>
+
+<div class="paso"><div class="num">A</div><div>
+  <b>Descomprimí la carpeta.</b> Clic derecho sobre <code>prospeccion.zip</code> → <b>Extraer todo</b>.
+  No lo abras desde adentro del zip: el instalador no encontraría los demás archivos.
+</div></div>
+
+<div class="paso"><div class="num">B</div><div>
+  <b>Doble clic en <code>prospeccion\instalador\Instalar.bat</code>.</b>
+  Si aparece <i>"Windows protegió su PC"</i>, tocá <b>Más información → Ejecutar de todas formas</b>
+  (pasa porque el archivo viene de otra computadora). Se abre una ventana que te guía en 8 pasos.
+</div></div>
+
+<div class="caja">
+<b>1/8 · Programas necesarios.</b> Instala solo lo que falte: Git, Claude Code, uv y Python. Puede pedir permiso de administrador: aceptá.<br>
+<b>2/8 · Copia del proyecto</b> a <code>C:\Users\&lt;vos&gt;\prospeccion</code>. Tus leads y tu historial arrancan vacíos.<br>
+<b>3/8 · Google Maps:</b> pegá la API key.<br>
+<b>4/8 · OpenRouter y Enrich.so:</b> pegá las dos claves.<br>
+<b>5/8 · Email:</b> nombre y apellido, rol, tu email, servidor (<code>smtp.gmail.com</code>, Enter) y la <b>contraseña de aplicación</b> (ver abajo).<br>
+<b>6/8 · LinkedIn:</b> si no hay sesión, se abre un navegador para que inicies sesión. Si te pide código o captcha, completalo ahí. No avanza hasta que la sesión quede iniciada.<br>
+<b>7/8 · Google Calendar:</b> se abre el navegador; elegí tu cuenta de Stabled y aceptá los dos permisos (ver tus horarios libres y crear eventos). No puede leer el contenido de tus otras reuniones.<br>
+<b>8/8 · Acceso directo:</b> queda <b>"Prospección Stabled"</b> en el escritorio. Si no lo encontrás, doble clic en <code>C:\Users\&lt;vos&gt;\prospeccion\Iniciar.bat</code>.
+</div>
+<div class="aviso"><b>Todas las claves, la contraseña de aplicación, el login de LinkedIn y la autorización de Google Calendar son obligatorios.</b>
+Si dejás una clave vacía, el instalador la vuelve a pedir. Tené todo a mano antes de empezar.</div>
+
+<h3>La contraseña de aplicación de Google (paso 5)</h3>
+<p>Para que la herramienta pueda enviar desde tu Gmail hace falta una contraseña especial de 16 letras, no tu contraseña normal. El instalador te ofrece abrir cada página:</p>
+<ol>
+  <li>Activá la <b>verificación en dos pasos</b>: <code>myaccount.google.com/signinoptions/twosv</code></li>
+  <li>Creá la <b>contraseña de aplicación</b>: <code>myaccount.google.com/apppasswords</code> → nombre "Prospección" → <b>Crear</b> → copiala.</li>
+  <li>Pegala en el instalador con clic derecho o <b>Ctrl+V</b>.</li>
+</ol>
+<div class="aviso">Si Google dice <i>"The setting you are looking for is not available for your account"</i>, avisale al
+administrador: tiene que habilitar la verificación en dos pasos para la organización. Mientras tanto
+cerrá la ventana del instalador; cuando esté habilitada, volvé a correrlo (lo que ya cargaste se conserva).</div>
+
+<div class="ok"><b>¿Hay una versión nueva?</b> Descomprimí el zip nuevo y doble clic en <code>instalador\Actualizar.bat</code>: actualiza
+las herramientas sin preguntar nada ni tocar tus datos. Si algo falla, mirá la <b>Guía de solución de problemas</b> (en esta misma carpeta).</div>
+<div class="ok"><b>¿Hay que cambiar algo después?</b> Volvé a correr <code>Instalar.bat</code>. Te muestra lo que ya cargaste
+entre corchetes (Enter para dejarlo igual) y, para las claves, pregunta si querés reemplazarlas. Nunca borra tus leads ni tu historial.</div>
+
+<h3>Primer uso</h3>
+<ol>
+  <li>Doble clic en <b>"Prospección Stabled"</b>. Arriba tiene que decir <code>Claude Code -&gt; OpenRouter</code>.</li>
+  <li>La primera vez, Claude Code muestra una bienvenida y pregunta si confiás en la carpeta: aceptá. Después pregunta si aprobás los servidores <b>google-maps</b> y <b>linkedin</b>: aprobá los dos.</li>
+  <li>Escribí <span class="cmd">/mcp</span>: los dos tienen que figurar como conectados.</li>
+</ol>
+
+<h3>Si algo falla</h3>
+<table>
+  <tr><th style="width:38%">Mensaje o síntoma</th><th>Qué hacer</th></tr>
+  <tr><td>"Falta Git y esta PC no tiene winget"</td><td>Instalá Git desde <code>git-scm.com/download/win</code> (opciones por defecto) y volvé a correr el instalador.</td></tr>
+  <tr><td>"No se pudo instalar Python"</td><td>Instalalo desde <code>python.org</code> y volvé a correr el instalador.</td></tr>
+  <tr><td>Google Maps rechaza la clave por IP</td><td>Pasale al administrador tu IP pública (abrí <code>api.ipify.org</code> en el navegador).</td></tr>
+  <tr><td>"No allowed providers are available"</td><td>Es la configuración de la cuenta de OpenRouter: avisale al administrador.</td></tr>
+  <tr><td>Google Calendar dice "Access blocked" o "This app isn't verified"</td><td>Avisale al administrador: la app de Google tiene que estar como <b>Internal</b>.</td></tr>
+  <tr><td>Claude dice "Falta autorizar Google Calendar"</td><td>Pedile a Claude que lo autorice: abre el navegador para que aceptes.</td></tr>
+  <tr><td>Claude dice que LinkedIn pide login</td><td>Abrí PowerShell y corré <code>uvx mcp-server-linkedin@latest --login</code>.</td></tr>
+  <tr><td>Cualquier error en rojo</td><td>Sacale una captura y mandásela al administrador.</td></tr>
+</table>
+
+<h2>4. Cómo funciona</h2>
+<p>Cada pedido pasa por estas etapas (el diagrama completo está al final). Las seis primeras corren solas cuando pedís una búsqueda; la campaña, LinkedIn y las reuniones las disparás vos.</p>
+<table>
+  <tr><th style="width:22%">Etapa</th><th>Qué hace</th><th style="width:22%">Con qué</th></tr>
+  <tr><td>1. Descubrir</td><td>Busca empresas por ciudad y rubro, y descarta comercios minoristas.</td><td>Google Maps</td></tr>
+  <tr><td>2. Validar la empresa</td><td>Confirma nombre y sede en Bolivia (sí / dudoso / no). Si LinkedIn duda, confirma por la web.</td><td>LinkedIn y web</td></tr>
+  <tr><td>3. Buscar la persona</td><td>Encuentra a quien maneja compras, comercio exterior o la gerencia, y lee la web de la empresa.</td><td>LinkedIn y web</td></tr>
+  <tr><td>4. Validar el email</td><td>Solo carga emails publicados o validados. Nunca inventa uno.</td><td>Enrich.so</td></tr>
+  <tr><td>5. Buscar teléfonos</td><td>Junta todos los números (web, Maps, Facebook si se lo pasás, LinkedIn) y los ordena por confiabilidad. En la búsqueda dirigida suma el móvil de la persona.</td><td>web, Maps y Enrich.so</td></tr>
+  <tr><td>6. Acumular</td><td>Guarda todo en <code>leads.csv</code>, sin duplicar empresas.</td><td>tu computadora</td></tr>
+  <tr><td>7. Personalizar y enviar</td><td>Arma la secuencia de emails y los mensajes de LinkedIn con datos de cada empresa.</td><td>tu Gmail y LinkedIn</td></tr>
+  <tr><td>8. Agendar la reunión</td><td>Revisa tus horarios libres, crea el evento con link de Meet y, con tu OK, le manda la invitación al prospecto. La reunión queda en el historial.</td><td>tu Google Calendar</td></tr>
+</table>
+
+<h3>La secuencia de contacto</h3>
+<table>
+  <tr><th style="width:12%">Día</th><th style="width:20%">Canal</th><th>Contenido</th></tr>
+  <tr><td>0</td><td>Email 1</td><td>"Paga a proveedores desde tu cuenta en bolivianos", con una frase sobre lo que importa la empresa.</td></tr>
+  <tr><td>1</td><td>LinkedIn 1</td><td>Solicitud o mensaje (lo aprobás vos).</td></tr>
+  <tr><td>3</td><td>Email 2</td><td>La tasa del día y el ahorro en un pago típico.</td></tr>
+  <tr><td>4</td><td>LinkedIn 2</td><td>Un dato concreto con números.</td></tr>
+  <tr><td>8</td><td>Email 3</td><td>Cierre: "¿con quién hablo?".</td></tr>
+  <tr><td>9</td><td>LinkedIn 3</td><td>Mensaje de salida.</td></tr>
+</table>
+<p class="chico">Email y LinkedIn nunca salen el mismo día a la misma empresa. Si alguien responde, la secuencia se corta sola.
+El email funciona como excusa para llamar: la lista de llamadas del día prioriza a quienes recibieron un email ayer o hace 3–4 días.</p>
+
+<h2>5. Tu rutina diaria</h2>
+<p>Hablale a Claude como a un compañero. Estos son los pedidos de cada día:</p>
+
+<h3>Buscar empresas nuevas</h3>
+<span class="prompt">Buscá importadoras en Santa Cruz</span>
+<p>Antes de empezar te pregunta qué industria querés trabajar. Trae como máximo 20 empresas nuevas por corrida y te avisa una sola vez, al terminar, con las 5 más prometedoras.</p>
+
+<h3>Los mejores contactos de una empresa</h3>
+<span class="prompt">Buscame los números y emails de los mejores prospectos de linkedin.com/company/madisabolivia/people/</span>
+<p>Encuentra a quienes deciden los pagos al exterior (finanzas, importaciones, comercio exterior, gerencia),
+toma los 5 mejores y busca su teléfono y su email. Te muestra una tabla con lo que encontró.</p>
+<div class="aviso">Cada teléfono encontrado cuesta 500 créditos de Enrich.so y cada email unos 10; si no encuentra nada, no cobra.
+En Bolivia muchas veces no hay datos de la persona: es normal. Los emails personales (gmail, hotmail) quedan
+como dato, pero no se usan en la campaña.</div>
+
+<h3>Personalizar</h3>
+<span class="prompt">Armá la personalización de las 5 mejores</span>
+<p>Revisá lo que armó antes del primer envío. Si sabés algo que la herramienta no (un monto típico de pago, un país proveedor), decíselo:</p>
+<span class="prompt">TECNOACERO paga unos USD 15.000 por mes a China</span>
+
+<h3>Revisar respuestas y mandar la campaña</h3>
+<span class="prompt">Revisá las respuestas y mandá la campaña. La tasa de hoy es 6,90 y el banco está en 7,10</span>
+<p>Primero te muestra los emails en modo prueba; si decís "dale", los envía. La tasa del día la das siempre vos: la herramienta nunca la inventa.</p>
+
+<h3>LinkedIn</h3>
+<span class="prompt">Prepará los mensajes de LinkedIn de hoy</span>
+<p>Te muestra cada mensaje. Respondé "mandá ese", "cambiá la segunda frase" o "salteá". Nada sale sin tu aprobación.</p>
+
+<h3>Llamar</h3>
+<span class="prompt">Dame la lista de llamadas de hoy</span>
+<p>Después de cada llamada, contale el resultado:</p>
+<span class="prompt">Llamé a Prosermaco al 3 3599456: gatekeeper, el de compras es Juan Pérez</span>
+<span class="prompt">Con TECNOACERO tengo reunión el jueves</span>
+<p>Marca el número como bueno o malo y lo anota en el historial.</p>
+
+<h3>Agendar una reunión</h3>
+<span class="prompt">¿Qué horarios tengo libres el jueves?</span>
+<span class="prompt">Agendá con Rosalinda Peredo de Madisa el jueves a las 10</span>
+<p>Revisa que estés libre, arma la reunión en tu Google Calendar con link de Google Meet y te muestra el resumen.
+Recién cuando decís "dale" se crea, y Google le manda la invitación al prospecto. La reunión queda anotada en tu
+historial, atribuida al contacto que la consiguió (por ejemplo, la llamada). Las horas son de Bolivia.</p>
+
+<h3>Ver cómo vas</h3>
+<span class="prompt">¿Cómo viene la secuencia?</span>
+<span class="prompt">¿Qué pasó con Salqui?</span>
+<p>El embudo muestra, por cada paso, cuántas empresas contactaste, cuántas respondieron y cuántas reuniones salieron.</p>
+
+<h2>6. Reglas y límites</h2>
+<div class="dos">
+<div>
+<h3>Lo que la herramienta respeta siempre</h3>
+<ul>
+  <li><b>Solo uso laboral:</b> fuera de la prospección de Stabled, no responde.</li>
+  <li><b>Nunca inventa</b> emails, teléfonos, tasas ni montos.</li>
+  <li><b>LinkedIn semiautomático:</b> cada mensaje necesita tu OK.</li>
+  <li><b>Reuniones con tu OK:</b> ninguna invitación sale sin que la confirmes.</li>
+  <li><b>Bajas:</b> si alguien pide no recibir más emails, no se le escribe más.</li>
+  <li><b>No narra el avance:</b> trabaja y avisa al terminar.</li>
+</ul>
+</div>
+<div>
+<h3>Topes</h3>
+<table>
+  <tr><td>Empresas nuevas por corrida</td><td>20</td></tr>
+  <tr><td>Empresas validadas en LinkedIn por corrida</td><td>25</td></tr>
+  <tr><td>Mensajes de LinkedIn por día</td><td>15</td></tr>
+  <tr><td>Emails por día</td><td>20</td></tr>
+  <tr><td>Teléfonos encontrados en Enrich.so por día</td><td>10</td></tr>
+</table>
+</div>
+</div>
+<div class="aviso"><b>Coordiná con tu equipo.</b> Cada BDR tiene su propia lista de leads en su computadora, así que dos personas
+podrían escribirle a la misma empresa. Hasta que haya una base compartida, repártanse ciudades o rubros.</div>
+<div class="aviso"><b>Si LinkedIn muestra un captcha o pide iniciar sesión,</b> la herramienta corta LinkedIn, guarda lo que tenga y te avisa.
+No insistas: volvé a iniciar sesión (ver "Si algo falla") y seguí.</div>
+
+<div class="anexo">
+  <h2>Anexo · Diagrama del flujo completo</h2>
+  <img src="../diagrama/diagrama_final.png" alt="Diagrama del flujo">
+</div>
+</body>
+</html>

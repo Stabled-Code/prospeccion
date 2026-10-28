@@ -1,0 +1,7 @@
+{
+  "openrouter": {
+    "base_url": "https://openrouter.ai/api",
+    "modelo": "@preset/chatbot",
+    "modelo_rapido": "@preset/chatbot"
+  }
+}

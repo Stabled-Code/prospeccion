@@ -1,0 +1,13 @@
+Asunto: Hoy: Bs {tasa_hoy} por dólar
+---
+Hola {nombre}, ¿cómo estás? Te escribí hace unos días.
+
+Hoy pagamos Bs {tasa_hoy} por dólar. El banco está en Bs {tasa_banco}. Y no cobramos las comisiones del banco.
+{linea_ahorro}
+El boliviano sube y baja todos los días. Por eso cada pago cuenta.
+
+Te muestro cuánto ahorraría {empresa}. Son 15 minutos.
+¿Qué día te va bien esta semana?
+
+Saludos,
+{firma}

@@ -1,0 +1,18 @@
+# Datos de leads y campañas
+*.csv
+
+# Credenciales (van en el almacén seguro, nunca en el repo)
+herramientas/google_calendar_cliente.json
+.env
+*.token
+token*.json
+
+# Datos de corridas, respaldos y pruebas
+analisis/*
+!analisis/*.py
+
+# Local
+.claude/settings.local.json
+.DS_Store
+__pycache__/
+*.pyc
