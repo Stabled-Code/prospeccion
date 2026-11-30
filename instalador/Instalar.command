@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Instalador del sistema de prospección para macOS. Doble clic en Finder
 # (la primera vez: clic derecho → Abrir) o desde la terminal: ./Instalar.command
-# Pasos: 1) Claude Code, uv y Python  2) copia del proyecto  3) Google Maps  4) OpenRouter y Enrich.so
+# Pasos: 1) Claude Code, uv y Python  2) copia del proyecto  3) Google Maps  4) OpenRouter
 #        5) SMTP  6) login de LinkedIn  7) Google Calendar  8) acceso directo en el escritorio
 set -euo pipefail
 
@@ -138,14 +138,12 @@ if [ "${ACTUALIZAR:-}" = "1" ]; then
 fi
 
 paso "3/8 Google Maps"
-echo "API key de Google Cloud con acceso al MCP de Google Maps (mapstools.googleapis.com)."
+echo "API key de Google Cloud con «Places API (New)» y el MCP de Google Maps habilitados."
 pedir_secreto google_maps "API key de Google Maps"
 
 paso "4/8 OpenRouter"
 pedir_secreto openrouter "API key de OpenRouter (sk-or-v1-...)"
 echo "Modelo: $(json_get config.json openrouter.modelo) (se cambia en config.json)"
-echo "Enrich.so valida los emails antes de cargarlos."
-pedir_secreto enrich_so "API key de Enrich.so"
 
 paso "5/8 Email (SMTP)"
 SMTP="campana/config.json"

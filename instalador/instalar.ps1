@@ -1,6 +1,6 @@
 ﻿# Instalador del sistema de prospección para Windows.
 # Se corre desde la carpeta del paquete:  powershell -ExecutionPolicy Bypass -File instalador\instalar.ps1
-# Pasos: 1) Git, Claude Code, uv y Python  2) copia del proyecto  3) Google Maps  4) OpenRouter y Enrich.so
+# Pasos: 1) Git, Claude Code, uv y Python  2) copia del proyecto  3) Google Maps  4) OpenRouter
 #        5) SMTP  6) login de LinkedIn  7) Google Calendar  8) acceso directo que abre Claude con OpenRouter
 param([switch]$SoloActualizar)  # Actualizar.bat: solo pasos 1 y 2 + verificación
 $ErrorActionPreference = 'Stop'
@@ -127,7 +127,7 @@ foreach ($f in $configs) {
 }
 # Los datos de leads y de llamadas son de cada persona: no se copian ni se pisan.
 robocopy $Origen $Destino /E /XD instalador __pycache__ /NFL /NDL /NJH /NJS /NP `
-    /XF leads.csv personalizacion.csv actividad.csv llamadas_codificadas.csv leads_resumen.csv enrich_telefonos.csv .DS_Store | Out-Null
+    /XF leads.csv personalizacion.csv actividad.csv llamadas_codificadas.csv leads_resumen.csv consultas_maps.csv .DS_Store | Out-Null
 if ($LASTEXITCODE -ge 8) { throw "No se pudo copiar el proyecto (robocopy $LASTEXITCODE)." }
 foreach ($f in 'leads.csv', 'campana\personalizacion.csv') {
     $ruta = Join-Path $Destino $f
@@ -160,7 +160,7 @@ if ($SoloActualizar) {
 }
 
 Paso '3/8 Google Maps'
-Write-Host 'API key de Google Cloud con acceso al MCP de Google Maps (mapstools.googleapis.com).'
+Write-Host 'API key de Google Cloud con Places API (New) y el MCP de Google Maps habilitados.'
 Pedir-Secreto 'google_maps' 'API key de Google Maps'
 
 Paso '4/8 OpenRouter'
@@ -168,8 +168,6 @@ Pedir-Secreto 'openrouter' 'API key de OpenRouter (sk-or-v1-...)'
 $cfgRuta = Join-Path $Destino 'config.json'
 $cfg = Leer-Json $cfgRuta
 Write-Host "Modelo: $($cfg.openrouter.modelo) (se cambia en config.json)"
-Write-Host 'Enrich.so valida los emails antes de cargarlos.'
-Pedir-Secreto 'enrich_so' 'API key de Enrich.so'
 
 Paso '5/8 Email (SMTP)'
 $smtpRuta = Join-Path $Destino 'campana\config.json'

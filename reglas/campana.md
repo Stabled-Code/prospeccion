@@ -22,6 +22,14 @@ place_id,empresa,email,first_name,cargo,productos,pais_proveedor,senal_frase,mon
 - `fuente`: URLs de donde sacaste cada dato.
 - Todo dato que no esté publicado queda vacío; las plantillas sacan la frase sola.
 - Mostrale al usuario las filas nuevas antes de la primera corrida de envío.
+- **El segmento cambia el mensaje.** Sale de la columna `tipo` del lead
+  (`herramientas/segmentos.json`): los importadores reciben la secuencia general
+  ("Vi que X importa…"); los facilitadores, la de `campana/secuencia/facilitadores/`
+  ("Vi que X ofrece…"). En facilitadores, `productos` es el **servicio** que
+  publican ("pagos internacionales y mesa OTC", "despacho aduanero") y
+  `pais_proveedor` va vacío.
+- Para llenar la fila usá lo que devuelve `herramientas/web_contacto.py <web>`
+  (título, descripción, señales) antes de leer nada más.
 
 # Campaña por email (SMTP)
 

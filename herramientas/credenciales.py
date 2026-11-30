@@ -20,7 +20,6 @@ NOMBRES = {
     "google_maps": "API key de Google Maps",
     "openrouter": "API key de OpenRouter",
     "smtp": "contraseña SMTP",
-    "enrich_so": "API key de Enrich.so",
 }
 CONFIG = Path(__file__).parent.parent / "config.json"
 

@@ -17,7 +17,7 @@ import keyring
 RAIZ = Path(__file__).parent.parent
 SERVICIO = "prospeccion-stabled"
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-      "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")  # Enrich.so rechaza clientes sin navegador
+      "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
 
 
 def mascara(v):
@@ -56,11 +56,17 @@ def openrouter(v):
     return False, f"rechazada ({st})"
 
 
-def enrich(v):
-    st, txt = pedir("https://dev.enrich.so/api/v3/wallets/balance", {"x-api-key": v})
+def google_places(v):
+    """La búsqueda directa (herramientas/prospectar.py) usa Places API (New) con la misma clave."""
+    st, txt = pedir("https://places.googleapis.com/v1/places:searchText",
+                    {"X-Goog-Api-Key": v, "X-Goog-FieldMask": "places.id"},
+                    {"textQuery": "importadora en Santa Cruz de la Sierra, Bolivia", "pageSize": 1})
     if st == 200:
-        return True, f"válida · {json.loads(txt)['data']['balance']} créditos"
-    return False, f"rechazada ({st})"
+        return True, "habilitada (prospectar.py funciona)"
+    if st == 403:
+        return False, ("falta habilitar «Places API (New)» en Google Cloud o agregarla a las "
+                       "restricciones de la clave (lo hace el administrador; ver README)")
+    return False, f"rechazada ({st}): {txt[:120]}"
 
 
 def smtp(v):
@@ -99,8 +105,8 @@ def calendar():
         return False, f"{type(e).__name__}: {e}"
 
 
-PRUEBAS = [("google_maps", "Google Maps", google_maps), ("openrouter", "OpenRouter", openrouter),
-           ("enrich_so", "Enrich.so", enrich), ("smtp", "Contraseña de aplicación (email)", smtp)]
+PRUEBAS = [("google_maps", "Google Maps (MCP)", google_maps), ("google_maps", "Google Places API", google_places),
+           ("openrouter", "OpenRouter", openrouter), ("smtp", "Contraseña de aplicación (email)", smtp)]
 
 
 def main():

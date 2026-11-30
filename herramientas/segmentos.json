@@ -1,0 +1,81 @@
+{
+  "importadores": {
+    "descripcion": "Empresas que compran afuera y pagan a proveedores del exterior: importadoras, distribuidoras, representantes de marcas.",
+    "tipo": "importadora",
+    "tipos": ["importadora", "distribuidora", "importadora/exportadora", "exportadora", "minera", "petrolera", "servicios petroleros"],
+    "terminos": [
+      "importadora", "distribuidora mayorista", "distribuidor exclusivo", "representaciones",
+      "importadora de maquinaria", "importadora de repuestos", "importadora de insumos agrícolas",
+      "importadora de materiales de construcción", "importadora de equipos médicos",
+      "importadora de electrodomésticos", "importadora de neumáticos", "insumos industriales",
+      "distribuidor autorizado", "concesionario", "importación y exportación", "agroquímicos"
+    ],
+    "senales": {
+      "importa": 8, "importador": 8, "importación": 8, "distribuidor exclusivo": 8,
+      "representante": 6, "representación": 6, "marcas": 4, "proveedores": 4, "mayorista": 4,
+      "distribuidor autorizado": 6, "china": 3, "brasil": 3, "alemania": 3, "estados unidos": 3
+    },
+    "excluir_tipos": ["hardware_store", "car_repair", "locksmith", "restaurant", "supermarket",
+                      "convenience_store", "clothing_store", "bank", "atm", "lodging", "school"],
+    "excluir_nombre": ["ferretería", "ferreteria", "cerrajer", "taller ", "librería", "libreria", "boutique", "farmacia"],
+    "roles": ["Gerente General", "Finanzas", "Importaciones", "Comercio Exterior", "Compras"],
+    "gancho": "Vi que {empresa} importa {productos}",
+    "secuencia": "",
+    "angulo": "Pagan a proveedores del exterior desde su cuenta en bolivianos; el proveedor recibe dólares por SWIFT."
+  },
+  "exportadores": {
+    "descripcion": "Empresas que venden afuera y cobran del exterior, y suelen importar insumos.",
+    "tipo": "exportadora",
+    "tipos": [],
+    "terminos": ["exportadora", "agroexportadora", "exportación de granos", "exportadora de castaña",
+                 "exportadora de quinua", "exportadora de madera", "exportadora de minerales", "exportadora de cueros"],
+    "senales": {"exporta": 8, "exportación": 8, "exportador": 8, "mercados internacionales": 6,
+                "importa": 4, "insumos": 3, "certificación": 2},
+    "excluir_tipos": ["hardware_store", "car_repair", "locksmith", "restaurant", "supermarket", "bank", "atm", "lodging"],
+    "excluir_nombre": ["ferretería", "ferreteria", "cerrajer", "taller "],
+    "roles": ["Gerente General", "Finanzas", "Comercio Exterior", "Exportaciones", "Compras"],
+    "gancho": "Vi que {empresa} exporta {productos}",
+    "secuencia": "",
+    "angulo": "Pagan insumos y servicios del exterior desde bolivianos, sin buscar dólares."
+  },
+  "metalurgicas": {
+    "descripcion": "Industria metalúrgica y metalmecánica que usa insumos importados (acero, planchas, repuestos).",
+    "tipo": "metalúrgica",
+    "tipos": ["metalúrgica"],
+    "terminos": ["metalúrgica", "metalmecánica", "estructuras metálicas", "fundición", "tornería industrial",
+                 "acero inoxidable", "galpones metálicos", "fábrica de calderos", "carrocerías"],
+    "senales": {"fabricación": 6, "fabricamos": 6, "industrial": 4, "acero": 4, "estructuras": 4,
+                "importa": 6, "planta": 3, "proyectos": 2},
+    "excluir_tipos": ["hardware_store", "car_repair", "locksmith", "restaurant", "supermarket", "bank", "atm"],
+    "excluir_nombre": ["ferretería", "ferreteria", "cerrajer", "taller mecánico", "taller mecanico", "chapería", "chaperia"],
+    "roles": ["Gerente General", "Finanzas", "Compras", "Importaciones"],
+    "gancho": "Vi que {empresa} trabaja con {productos}",
+    "secuencia": "",
+    "angulo": "Pagan el acero y los insumos importados desde bolivianos; el proveedor recibe dólares por SWIFT."
+  },
+  "facilitadores": {
+    "descripcion": "Empresas que mueven pagos al exterior para otros: facilitadoras de pagos internacionales, mesas OTC de divisas o cripto, trading y sourcing, agencias despachantes de aduana y agentes de carga. Cada una concentra los pagos de muchos importadores.",
+    "tipo": "facilitadora de pagos",
+    "tipos": ["facilitadora de pagos", "casa de cambio", "agencia despachante", "agente de carga", "trading"],
+    "terminos": [
+      "pagos internacionales", "transferencias internacionales", "pagos a proveedores del exterior",
+      "giros al exterior", "compra y venta de dólares", "compra venta USDT", "criptoactivos",
+      "casa de cambio", "comercio internacional", "trading company", "importaciones desde China",
+      "agente de compras China", "asesoría en importaciones", "agencia despachante de aduana",
+      "agente de carga internacional", "freight forwarder", "courier internacional"
+    ],
+    "senales": {
+      "pagos internacionales": 12, "pago a proveedores": 12, "pagos a proveedores": 12,
+      "transferencias internacionales": 10, "swift": 10, "otc": 8, "divisas": 6, "usdt": 8,
+      "cripto": 6, "giros": 5, "remesas": 4, "comercio internacional": 6, "comercio exterior": 6,
+      "importaciones desde china": 8, "despachante": 5, "aduana": 4, "carga internacional": 4,
+      "sourcing": 5, "proveedores en el exterior": 10
+    },
+    "excluir_tipos": ["bank", "atm", "restaurant", "supermarket", "lodging", "school", "car_repair", "hardware_store"],
+    "excluir_nombre": ["banco ", "cooperativa", "western union", "moneygram", "cajero", "tigo money"],
+    "roles": ["Gerente General", "Fundador", "Tesorería", "Operaciones", "Comercial"],
+    "gancho": "Vi que {empresa} ofrece {productos}",
+    "secuencia": "facilitadores",
+    "angulo": "Stabled como riel para los pagos al exterior que ya coordinan: pagan en bolivianos, el proveedor de su cliente recibe dólares por SWIFT."
+  }
+}

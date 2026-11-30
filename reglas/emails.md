@@ -1,34 +1,21 @@
 <!-- Reglas de una tarea puntual. Se leen solo al hacer esa tarea (ver índice en CLAUDE.md). -->
 
-# Validación y búsqueda de emails (Enrich.so)
+# Emails
 
-`herramientas/enrich.py` es la herramienta que ganó el test de hit rate
-(`analisis/hitrate/`): validó 7/7 emails publicados y rechazó 7/7 direcciones
-inventadas. FullEnrich quedó descartado (reverse lookup 0/7, cobertura 7/12, un
-registro con la geografía corrupta) y BetterContact no expone endpoint de empresa.
+No se usa ningún validador de pago. La regla es simple: **solo se cargan emails
+publicados** por la empresa.
 
-```bash
-uv run --with keyring python herramientas/enrich.py --verificar <email> [<email>...]
-uv run --with keyring python herramientas/enrich.py --catchall <dominio>
-uv run --with keyring python herramientas/enrich.py --persona <Nombre> <Apellido> <dominio>
-```
-
-- `validar(email)` → `valid` / `invalid` / `risky` (1 crédito; `risky` no se cobra).
-- `medir_dominio(dominio)` → `catchall` / `validable` / `desconocido`. Sondea con
-  direcciones inventadas, **varias veces, no una**: hay servidores que se caen a
-  ratos y devuelven `risky`, y una sonda suelta los clasifica mal (pasó con
-  `gruposalqui.com.bo`, que acepta cualquier dirección pero responde la mitad de
-  las veces). Si el servidor da por buena una dirección inventada, es catch-all.
-- **En un dominio catch-all el servidor acepta cualquier dirección, así que un
-  `valid` no prueba nada. En uno `desconocido` tampoco se pudo comprobar.** En
-  ninguno de esos dos se cargan emails **adivinados por patrón** — quedarían
-  indistinguibles de una dirección inventada. Un email **publicado** en la web de
-  la empresa sí se carga (la evidencia es que está publicado).
-- `email_de_persona(nombre, apellido, dominio)` → mide el dominio primero; si no
-  es `validable` devuelve `None` de entrada. Si lo es, prueba los patrones
-  baratos (1 crédito cada uno) y recién después el email-finder (10 créditos,
-  cobra 0 si no encuentra). Devuelve el email sólo si dio `valid`; si no, `None`.
-- El nombre y el apellido salen de LinkedIn (`search_people`), **nunca
-  inventados**: sin nombre real, buscar el email no significa nada.
-- Toda llamada cuesta créditos. El email-finder y FullEnrich no cobran los fallos
-  (pay-on-hit), así que buscar de más no se paga.
+- La fuente es su web: `uv run --with phonenumbers python herramientas/web_contacto.py <web>`
+  (la corrida ya lo hace sola). El script descarta los emails de plantilla y los
+  de dominios que no reciben correo (consulta MX gratuita).
+- Un email que pasa el usuario, o que figura en LinkedIn o en Maps, también vale:
+  antes de cargarlo, `... web_contacto.py --mx <email>`. Si dice que el dominio no
+  recibe correo, no se carga.
+- **Nunca se adivinan emails por patrón** (`nombre@dominio`, `jperez@…`): sin un
+  validador no hay forma de distinguirlos de una dirección inventada, y los
+  rebotes dañan la reputación de la casilla de envío.
+- Si hay email de una persona concreta publicado, va a `personalizacion.csv` con
+  su nombre y cargo; el general de la empresa (`info@`, `ventas@`) va en la
+  columna `email` de `leads.csv`.
+- Los rebotes los marca `enviar_campana.py` (`estado_envio = rebote`): a esa
+  dirección no se le vuelve a escribir.

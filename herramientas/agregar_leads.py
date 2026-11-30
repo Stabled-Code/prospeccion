@@ -5,6 +5,7 @@ reemplaza el archivo en un solo paso. Si algo falla, leads.csv queda como estaba
 
 Uso:
     uv run --with phonenumbers python herramientas/agregar_leads.py nuevos.json
+    uv run --with phonenumbers python herramientas/agregar_leads.py analisis/candidatas.json --solo 1,3,5-8
     uv run --with phonenumbers python herramientas/agregar_leads.py --importar otro.csv
     uv run --with phonenumbers python herramientas/agregar_leads.py --revisar
 
@@ -14,6 +15,8 @@ nuevos.json: lista de objetos con las columnas de leads.csv, por ejemplo
 - Si el place_id (o, sin place_id, el nombre + ciudad) ya está: se actualiza la fila.
   `telefonos` se junta con los que había, el resto se completa solo si viene con valor.
 - Si no está: se agrega como fila nueva (fecha de hoy y país Bolivia si no vienen).
+- Las claves que empiezan con "_" (ej. `_info` de prospectar.py) se ignoran.
+- `--solo` carga únicamente esas posiciones del archivo (1 es la primera).
 - Tope: como máximo PROSPECCION_MAX_LEADS (20) empresas nuevas por día. Las que sobran no
   se cargan y se informan. --importar no tiene tope (es para recuperar datos).
 """
@@ -102,7 +105,7 @@ def aplicar(cab, datos, entrantes, tope):
     por_nombre = {clave_nombre(r["empresa"], r["ciudad"]): r for r in datos}
     nuevas = actualizadas = 0
     for e in entrantes:
-        e = {k: v for k, v in e.items() if k not in QUITADAS}
+        e = {k: v for k, v in e.items() if k not in QUITADAS and not k.startswith("_")}
         desconocidas = [k for k in e if k not in cab]
         if desconocidas:
             sys.exit(f"Columnas que no existen en leads.csv: {desconocidas}. Las válidas son: {', '.join(cab)}")
@@ -142,6 +145,7 @@ def main():
     ap = argparse.ArgumentParser(description="Agregar o actualizar empresas en leads.csv")
     ap.add_argument("json", nargs="?", help="archivo .json con la lista de empresas")
     ap.add_argument("--importar", metavar="CSV", help="sumar las filas de otro CSV con las mismas columnas")
+    ap.add_argument("--solo", metavar="N", help="cargar solo esas posiciones del .json, ej. 1,3,5-8")
     ap.add_argument("--revisar", action="store_true", help="solo revisar y reparar el formato del archivo")
     a = ap.parse_args()
 
@@ -164,6 +168,15 @@ def main():
         entrantes = json.loads(Path(a.json).read_text(encoding="utf-8-sig"))
         if isinstance(entrantes, dict):
             entrantes = [entrantes]
+        if a.solo:
+            elegidas = set()
+            for parte in a.solo.replace(" ", "").split(","):
+                desde, _, hasta = parte.partition("-")
+                elegidas.update(range(int(desde), int(hasta or desde) + 1))
+            fuera = [n for n in elegidas if not 1 <= n <= len(entrantes)]
+            if fuera:
+                sys.exit(f"--solo: no existen las posiciones {sorted(fuera)} (el archivo tiene {len(entrantes)}).")
+            entrantes = [e for n, e in enumerate(entrantes, 1) if n in elegidas]
     else:
         ap.error("pasá un archivo .json, --importar <csv> o --revisar")
 

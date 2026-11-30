@@ -1,0 +1,11 @@
+Asunto: Tasa de hoy: Bs {tasa_hoy}
+---
+Hola {nombre}, ¿cómo estás?
+
+Hoy nuestra tasa es Bs {tasa_hoy} por dólar.
+No te pido cambiar cómo trabajan. Prueba con un solo pago de un cliente y compara.
+Son 15 minutos esta semana.
+
+Si no eres tú la persona para esto, ¿me dices con quién hablar? Gracias.
+
+{firma}

@@ -1,0 +1,13 @@
+Asunto: Pagos al exterior de tus clientes, desde bolivianos
+---
+Hola {nombre}, ¿cómo estás?
+{gancho}
+
+Soy de Stabled. Hacemos pagos a proveedores de otros países.
+Se paga desde una cuenta en bolivianos. Nosotros enviamos el pago por SWIFT. Y damos el mejor precio del dólar.
+
+¿En {empresa} hacen pagos al exterior para sus clientes? Te muestro cómo trabajamos con empresas como la tuya. Son 15 minutos.
+¿Qué día te va bien?
+
+Saludos,
+{firma}

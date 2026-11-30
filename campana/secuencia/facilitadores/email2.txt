@@ -1,0 +1,13 @@
+Asunto: Hoy: Bs {tasa_hoy} por dólar
+---
+Hola {nombre}, ¿cómo estás? Te escribí hace unos días.
+
+Hoy pagamos Bs {tasa_hoy} por dólar. El banco está en Bs {tasa_banco}.
+{linea_ahorro}
+Si {empresa} hace varios pagos al exterior por semana, esa diferencia se nota en cada uno.
+
+Te muestro los números con un pago real. Son 15 minutos.
+¿Qué día te va bien esta semana?
+
+Saludos,
+{firma}

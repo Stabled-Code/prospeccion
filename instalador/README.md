@@ -31,9 +31,8 @@ caché del servidor de LinkedIn y verifica las credenciales. No toca datos ni cl
 1. Instala Git, Claude Code, uv y Python si faltan (Python lo instala uv, sin pedir administrador).
 2. Copia el proyecto a `%USERPROFILE%\prospeccion`. `leads.csv`, la personalización y la
    tabla de actividad arrancan vacíos y nunca se pisan al reinstalar.
-3. Pide la API key de Google Maps.
-4. Pide la API key de OpenRouter (el modelo sale de `config.json`: DeepSeek V4.1 Flash) y la de
-   Enrich.so para validar emails (obligatoria).
+3. Pide la API key de Google Maps (con «Places API (New)» habilitada; ver el README principal).
+4. Pide la API key de OpenRouter (el modelo sale de `config.json`).
 5. Pide los datos SMTP y la contraseña.
 6. Verifica la sesión de LinkedIn y, si no hay, abre el login (`uvx mcp-server-linkedin@latest --login`).
 7. Autoriza Google Calendar (abre el navegador: cuenta de Stabled y aceptar permisos), para agendar reuniones.

@@ -4,7 +4,8 @@ Formato de la columna: entradas separadas por " | ", cada una
     <número> (<fuente>[, <tipo>][, ✓|✗ AAAA-MM-DD])
 ej.: +591 4 4434888 (maps, fijo, ✓ 2026-10-26) | +591 72220449 (linkedin, móvil)
 
-Fuentes, en orden de prioridad: web, maps, enrich, facebook, linkedin, otra.
+Fuentes, en orden de prioridad: web, maps, facebook, linkedin, otra ("enrich" queda
+solo para leer números cargados antes; ya no se usa). "whatsapp" se conserva como dato.
 Orden final: primero los que atendieron (✓), después los sin probar, al final los
 que no existen (✗); dentro de cada grupo, por fuente.
 

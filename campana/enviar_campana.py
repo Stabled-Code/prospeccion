@@ -14,6 +14,10 @@ Flujo por empresa (estado_envio en leads.csv):
     Antes de los emails 2 y 3 revisa por IMAP si la persona respondió; si respondió,
     queda en "respondio" y no se le escribe más. También: "baja" y "rebote".
 
+Cada segmento puede tener su propia secuencia: si el `tipo` del lead pertenece a un
+segmento con "secuencia" en herramientas/segmentos.json (ej. facilitadores), se usan
+los emails de campana/secuencia/<carpeta>/; si no, los generales.
+
 Solo se escribe a empresas que tengan fila en campana/personalizacion.csv (la arma
 Claude leyendo la web y LinkedIn de la empresa). La contraseña SMTP/IMAP se lee del
 almacén seguro: uv run --with keyring python herramientas/credenciales.py guardar smtp
@@ -35,6 +39,8 @@ import keyring
 import actividad  # campana/actividad.py: historial de cada contacto
 
 AQUI = Path(__file__).parent
+sys.path.insert(0, str(AQUI.parent / "herramientas"))
+import ajustes  # noqa: E402  segmentos: gancho y secuencia de cada uno
 LEADS = AQUI.parent / "leads.csv"
 PERSONALIZACION = AQUI / "personalizacion.csv"
 CONFIG = AQUI / "config.json"
@@ -55,8 +61,11 @@ def cargar_config():
     return cfg
 
 
-def plantilla(n):
-    asunto, _, cuerpo = (SECUENCIA / f"email{n}.txt").read_text(encoding="utf-8-sig").partition("\n---\n")
+def plantilla(n, carpeta=""):
+    ruta = SECUENCIA / carpeta / f"email{n}.txt"
+    if not ruta.exists():  # el segmento no tiene ese email propio: va el general
+        ruta = SECUENCIA / f"email{n}.txt"
+    asunto, _, cuerpo = ruta.read_text(encoding="utf-8-sig").partition("\n---\n")
     return asunto.removeprefix("Asunto:").strip(), cuerpo.strip("\n")
 
 
@@ -89,10 +98,12 @@ def bs(valor, decimales=2):
 
 def datos_para(lead, p, tasas, cfg):
     empresa = p["empresa"] or lead["empresa"]
+    seg = ajustes.segmento_de_tipo(lead.get("tipo", ""))[1]
     gancho = ""
     if p["productos"]:
-        gancho = f"Vi que {empresa} importa {p['productos']}"
-        gancho += f" desde {p['pais_proveedor']}." if p["pais_proveedor"] else "."
+        gancho = seg["gancho"].format(empresa=empresa, productos=p["productos"])
+        # "desde <país>" solo tiene sentido para quien compra afuera.
+        gancho += f" desde {p['pais_proveedor']}." if p["pais_proveedor"] and "import" in seg["gancho"] else "."
         if p["senal_frase"]:
             gancho += " " + p["senal_frase"].strip()
     linea_ahorro = ""
@@ -111,6 +122,7 @@ def datos_para(lead, p, tasas, cfg):
         "tasa_hoy": bs(tasas[0]) if tasas else "",
         "tasa_banco": bs(tasas[1]) if tasas else "",
         "firma": cfg["firma"],
+        "_secuencia": seg.get("secuencia", ""),
     }
 
 
@@ -121,7 +133,7 @@ def renderizar(texto, datos):
 
 
 def armar(cfg, n, destino, datos):
-    asunto, cuerpo = plantilla(n)
+    asunto, cuerpo = plantilla(n, datos.get("_secuencia", ""))
     msg = EmailMessage()
     msg["From"] = formataddr((cfg["nombre_remitente"], cfg["remitente"]))
     msg["To"] = destino

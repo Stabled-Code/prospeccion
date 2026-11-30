@@ -15,10 +15,18 @@ Ojo con los separadores, no son todos iguales:
 - `PROSPECCION_INDUSTRIAS` va separado por **punto y coma**, porque los nombres
   de industria de LinkedIn sí tienen comas adentro
   ("Agricultura, ganadería, ingeniería forestal").
+
+Los segmentos (a quién se le busca, con qué términos de Maps, qué señales de la
+web suman puntaje y qué secuencia de emails recibe) están en
+`herramientas/segmentos.json`: se agregan o ajustan ahí, sin tocar código.
 """
+import json
 import os
+from pathlib import Path
 
 MAX_LEADS = 20
+SEGMENTOS_JSON = Path(__file__).parent / "segmentos.json"
+SEGMENTO_POR_DEFECTO = "importadores"
 
 # --- Cargos que se buscan con search_people ---------------------------------
 # Los dos perfiles que importan para venderle a un importador boliviano: quien
@@ -122,3 +130,27 @@ def industrias():
 def terminos_empresa():
     """Palabras clave de nombre de empresa (separadas por coma)."""
     return _lista("PROSPECCION_TERMINOS_EMPRESA", TERMINOS_EMPRESA, ",")
+
+
+def segmentos():
+    """Todos los segmentos de herramientas/segmentos.json."""
+    return json.loads(SEGMENTOS_JSON.read_text(encoding="utf-8"))
+
+
+def segmento(nombre):
+    """Un segmento por nombre (acepta el principio: "facil" -> facilitadores)."""
+    todos = segmentos()
+    q = (nombre or SEGMENTO_POR_DEFECTO).strip().lower()
+    hits = [k for k in todos if k == q] or [k for k in todos if k.startswith(q)]
+    if len(hits) != 1:
+        raise SystemExit(f"Segmento desconocido: {nombre!r}. Los que hay: {', '.join(todos)}")
+    return hits[0], todos[hits[0]]
+
+
+def segmento_de_tipo(tipo):
+    """Segmento al que pertenece una fila de leads.csv según su columna `tipo`."""
+    t = (tipo or "").strip().lower()
+    for nombre, s in segmentos().items():
+        if t and (t == s["tipo"] or t in s.get("tipos", [])):
+            return nombre, s
+    return segmento(SEGMENTO_POR_DEFECTO)
